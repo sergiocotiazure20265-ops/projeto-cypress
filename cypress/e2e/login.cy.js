@@ -18,7 +18,9 @@ describe('Tela de login - Estoque de produtos.', () => {
     cy.contains('Senha').should('be.visible')
     cy.contains('Entrar').should('be.visible')
 
-    cy.screenshot()
+    cy.screenshot('login/deve-carregar-a-tela-de-login-com-sucesso', {
+      overwrite: true
+    })
   })
 
   //Cenário de teste
@@ -37,7 +39,9 @@ describe('Tela de login - Estoque de produtos.', () => {
     //Verificar se o sistema redirecionou para a página de produtos
     cy.url().should('include', 'produtos.html')
 
-    cy.screenshot()
+    cy.screenshot('login/deve-realizar-login-com-usuario-valido', {
+      overwrite: true
+    })
 
   })
 
@@ -54,7 +58,9 @@ describe('Tela de login - Estoque de produtos.', () => {
         expect($input[0].checkValidity()).to.eq(false)
       })
 
-      cy.screenshot()
+    cy.screenshot('login/deve-validar-campos-obrigatorios', {
+      overwrite: true
+    })
 
   })
 
@@ -73,7 +79,9 @@ describe('Tela de login - Estoque de produtos.', () => {
     //Verificar se o sistema exibe mensagem de erro
     cy.contains('E-mail ou senha inválidos.').should('be.visible')
 
-    cy.screenshot()
+    cy.screenshot('login/deve-validar-login-com-senha-incorreta', {
+      overwrite: true
+    })
 
   })
 
